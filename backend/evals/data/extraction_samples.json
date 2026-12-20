@@ -1,0 +1,1503 @@
+{
+ "_note": "gold = [animal, session, litres, days_ago]. Synthetic, not real farmer messages.",
+ "samples": [
+  {
+   "id": "G001",
+   "text": "Lakshmi ne aaj shaam saadhe 4 lit di",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     4.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G002",
+   "text": "Gauri ne aaj shaam 9 litre doodh diya",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     9.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G003",
+   "text": "Gauri ne subah 5 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Gauri",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G004",
+   "text": "Rani ne subah 7 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     7.0,
+     0
+    ],
+    [
+     "Rani",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G005",
+   "text": "Gauri ne aaj morning 7 lit doodh diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G006",
+   "text": "kal subah ko Lakshmi saadhe 2 litre",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     2.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G007",
+   "text": "Kali ka shaam ko ka doodh saadhe 6 liter",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     6.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G008",
+   "text": "सुबह लक्ष्मी 8 लीटर",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     8.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G009",
+   "text": "Kali ne subah 6 litre aur shaam 6 litre diya",
+   "gold": [
+    [
+     "Kali",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G010",
+   "text": "subah ko Rani 4 liter",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G011",
+   "text": "savere Gauri ne 8, Nandini ne 9 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     8.0,
+     0
+    ],
+    [
+     "Nandini",
+     "morning",
+     9.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G012",
+   "text": "Kali ne subah 7 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Kali",
+     "morning",
+     7.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G013",
+   "text": "गौरी ने शाम को 7 लीटर दूध दिया",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G014",
+   "text": "Nandini raat 4.5 ltr diya",
+   "gold": [
+    [
+     "Nandini",
+     "evening",
+     4.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G015",
+   "text": "Bhuri 7 litre, Lakshmi 3 litre subha",
+   "gold": [
+    [
+     "Bhuri",
+     "morning",
+     7.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "morning",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G016",
+   "text": "lakshmi ne kal evening 9 L",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     9.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G017",
+   "text": "Lakshmi ka raat ka doodh 7.5 L",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     7.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G018",
+   "text": "Gauri ne aaj subha 5 lit di",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G019",
+   "text": "Bhuri morning 5 lit",
+   "gold": [
+    [
+     "Bhuri",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G020",
+   "text": "Nandini ka kal subah ko ka doodh 10 L",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     10.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G021",
+   "text": "Nandini 5 litre, Kali 3 litre subha",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Kali",
+     "morning",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G022",
+   "text": "Bhuri ne aaj subah 4 lit diya",
+   "gold": [
+    [
+     "Bhuri",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G023",
+   "text": "Kamdhenu aaj morning 2.5 litre doodh diya",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     2.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G024",
+   "text": "sham Kali ne 6 aur Kamdhenu ne 3 litre diya",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     6.0,
+     0
+    ],
+    [
+     "Kamdhenu",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G025",
+   "text": "Bhuri ne kal sham 7.5 ltr di",
+   "gold": [
+    [
+     "Bhuri",
+     "evening",
+     7.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G026",
+   "text": "Rani kal subah ko 6.5 ltr",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     6.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G027",
+   "text": "sham Lakshmi 6.5 liter",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     6.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G028",
+   "text": "Kamdhenu ka aaj sham ka doodh saadhe 5 litre",
+   "gold": [
+    [
+     "Kamdhenu",
+     "evening",
+     5.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G029",
+   "text": "Kali ka raat ka doodh 6 ltr",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G030",
+   "text": "Lakshmi aaj morning 6 lit",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G031",
+   "text": "गौरी ने शाम को 6 लीटर दूध दिया",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G032",
+   "text": "नंदिनी ने सुबह 7 लीटर दूध दिया",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G033",
+   "text": "Lakshmi 4 litre, Kali 6 litre evening",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     4.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G034",
+   "text": "kal subah Lakshmi 5 L",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     5.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G035",
+   "text": "kal shaam ko Lakshmi saadhe 4 litre",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     4.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G036",
+   "text": "Nandini ka kal subha ka doodh dedh liter",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     1.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G037",
+   "text": "Lakshmi sham saadhe 1 ltr hua",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     1.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G038",
+   "text": "kal raat Rani 7.5 litre",
+   "gold": [
+    [
+     "Rani",
+     "evening",
+     7.5,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G039",
+   "text": "Kamdhenu 5 litre, Lakshmi 4 litre subha",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G040",
+   "text": "Gauri ne subah 6 litre aur shaam 6 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Gauri",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G041",
+   "text": "कामधेनु ने सुबह 8 लीटर दूध दिया",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     8.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G042",
+   "text": "Lakshmi ne shaam 3 litre hua",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G043",
+   "text": "Rani ka savere ka doodh saadhe 5 lit",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     5.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G044",
+   "text": "Lakshmi ne subah 7 litre aur shaam 4 litre diya",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     7.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "evening",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G045",
+   "text": "Gauri 6 litre, Kali 3 litre sham",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     6.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G046",
+   "text": "nandini aaj shaam 6.5 L di",
+   "gold": [
+    [
+     "Nandini",
+     "evening",
+     6.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G047",
+   "text": "kal evening Gauri 12 liter",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     12.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G048",
+   "text": "kal evening Kali 8 litre",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     8.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G049",
+   "text": "Gauri ne evening saadhe 1 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     1.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G050",
+   "text": "सुबह लक्ष्मी 4 लीटर",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G051",
+   "text": "Gauri subha 7 lit",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G052",
+   "text": "Kali ne subah 6 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Kali",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G053",
+   "text": "Gauri ne subah 9 ltr diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     9.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G054",
+   "text": "Kamdhenu ne subah 5 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Kamdhenu",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G055",
+   "text": "Kamdhenu ka subah ka doodh 10 ltr",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     10.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G056",
+   "text": "gauri ne subha 4 ltr dudh diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G057",
+   "text": "Rani aaj morning 7 litre nikla",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G058",
+   "text": "Gauri ka aaj subah ko ka doodh 5.5 L",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     5.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G059",
+   "text": "Rani 5 litre aur Kali 4 litre shaam ko",
+   "gold": [
+    [
+     "Rani",
+     "evening",
+     5.0,
+     0
+    ],
+    [
+     "Kali",
+     "evening",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G060",
+   "text": "Bhuri 4 litre, Gauri 3 litre savere",
+   "gold": [
+    [
+     "Bhuri",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Gauri",
+     "morning",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G061",
+   "text": "raat Gauri saadhe 7 liter",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     7.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G062",
+   "text": "Kali savere 7 ltr di",
+   "gold": [
+    [
+     "Kali",
+     "morning",
+     7.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G063",
+   "text": "Lakshmi ka aaj morning ka doodh 8 liter",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     8.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G064",
+   "text": "Kamdhenu ne subah 4 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Kamdhenu",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G065",
+   "text": "kamdhenu ka aaj morning ka doodh 5 ltr",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G066",
+   "text": "Gauri subah ko 4.5 ltr dudh diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     4.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G067",
+   "text": "Nandini ne subah 5 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Nandini",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G068",
+   "text": "कामधेनु ने शाम को 8 लीटर दूध दिया",
+   "gold": [
+    [
+     "Kamdhenu",
+     "evening",
+     8.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G069",
+   "text": "Kamdhenu ne subah 4 litre aur shaam 4 litre diya",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Kamdhenu",
+     "evening",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G070",
+   "text": "Gauri ka aaj savere ka doodh 5 lit",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G071",
+   "text": "Gauri ne kal savere 10 litre dudh diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     10.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G072",
+   "text": "Rani ne subah 4 litre aur shaam 3 litre diya",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Rani",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G073",
+   "text": "Nandini kal shaam 7 liter di",
+   "gold": [
+    [
+     "Nandini",
+     "evening",
+     7.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G074",
+   "text": "Nandini ne kal evening 10 ltr doodh diya",
+   "gold": [
+    [
+     "Nandini",
+     "evening",
+     10.0,
+     1
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G075",
+   "text": "Rani aaj subah ko 4 ltr",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G076",
+   "text": "Lakshmi ne subah 4 litre aur shaam 6 litre diya",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G077",
+   "text": "Kali ka aaj shaam ka doodh 4.5 L",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     4.5,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G078",
+   "text": "morning Kamdhenu ne 6 aur Gauri ne 3 litre diya",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Gauri",
+     "morning",
+     3.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G079",
+   "text": "Gauri 6 litre aur Rani 6 litre sham",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     6.0,
+     0
+    ],
+    [
+     "Rani",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "G080",
+   "text": "Gauri ne subah 5 litre aur shaam 5 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Gauri",
+     "evening",
+     5.0,
+     0
+    ]
+   ],
+   "source": "template"
+  },
+  {
+   "id": "H001",
+   "text": "Gauri ka 6 aur Lakshmi ka 5, subah",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H002",
+   "text": "aaj subah gauri 7.5 ltr",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     7.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H003",
+   "text": "Bhuri - shaam - 6 litre",
+   "gold": [
+    [
+     "Bhuri",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H004",
+   "text": "kal shaam Kali ne 5 litre doodh diya tha",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     5.0,
+     1
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H005",
+   "text": "Rani subah 4 shaam 3.5",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Rani",
+     "evening",
+     3.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H006",
+   "text": "Nandini ne dhai litre diya subah",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     2.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H007",
+   "text": "Gauri aur Lakshmi dono ne 6-6 litre diya shaam ko",
+   "gold": [
+    [
+     "Gauri",
+     "evening",
+     6.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "evening",
+     6.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H008",
+   "text": "सुबह गौरी 6 लीटर, लक्ष्मी 5 लीटर",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Lakshmi",
+     "morning",
+     5.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H009",
+   "text": "भूरी ने शाम को साढ़े 7 लीटर दूध दिया",
+   "gold": [
+    [
+     "Bhuri",
+     "evening",
+     7.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H010",
+   "text": "Kamdhenu 8 litre morning",
+   "gold": [
+    [
+     "Kamdhenu",
+     "morning",
+     8.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H011",
+   "text": "tag 4528 subah 9 litre",
+   "gold": [
+    [
+     "Bhuri",
+     "morning",
+     9.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H012",
+   "text": "Lakshmi ne aaj shaam sirf 3 litre diya",
+   "gold": [
+    [
+     "Lakshmi",
+     "evening",
+     3.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H013",
+   "text": "subah Gauri 6, Kali 5, Rani 4 litre",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     0
+    ],
+    [
+     "Kali",
+     "morning",
+     5.0,
+     0
+    ],
+    [
+     "Rani",
+     "morning",
+     4.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H014",
+   "text": "Gauri ne kal subah 6 litre aur shaam ko 5 litre diya",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     1
+    ],
+    [
+     "Gauri",
+     "evening",
+     5.0,
+     1
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H015",
+   "text": "gauri  6 litre  subah  fat 4.2",
+   "gold": [
+    [
+     "Gauri",
+     "morning",
+     6.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H016",
+   "text": "Kali ka doodh shaam 5.5 L",
+   "gold": [
+    [
+     "Kali",
+     "evening",
+     5.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H017",
+   "text": "नंदिनी ने सुबह डेढ़ लीटर दिया",
+   "gold": [
+    [
+     "Nandini",
+     "morning",
+     1.5,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H018",
+   "text": "Rani ne savere paune 5 litre diya",
+   "gold": [
+    [
+     "Rani",
+     "morning",
+     4.75,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H019",
+   "text": "Bhuri sava 6 litre shaam",
+   "gold": [
+    [
+     "Bhuri",
+     "evening",
+     6.25,
+     0
+    ]
+   ],
+   "source": "hand"
+  },
+  {
+   "id": "H020",
+   "text": "Lakshmi aur Nandini ne subah 4 aur 3 litre diya",
+   "gold": [
+    [
+     "Lakshmi",
+     "morning",
+     4.0,
+     0
+    ],
+    [
+     "Nandini",
+     "morning",
+     3.0,
+     0
+    ]
+   ],
+   "source": "hand"
+  }
+ ]
+}

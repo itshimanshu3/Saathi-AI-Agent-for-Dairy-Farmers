@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Design tokens. Chart colours come from a validated palette (see docs/ARCHITECTURE.md):
+   series-1/2 pass the colour-vision checks in both modes; status colours always ship with an icon + label. */
+:root {
+  color-scheme: light;
+  --page: #f6f7f5;
+  --surface: #ffffff;
+  --surface-2: #f1f2ef;
+  --border: rgba(11, 11, 11, 0.1);
+  --text: #191919;
+  --text-2: #5c5c5c;
+  --accent: #15803d;
+  --accent-hover: #116932;
+  --accent-soft: #e7f4ec;
+  --on-accent: #ffffff;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-neg: #ec4647; /* diverging pole for losses */
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --good-soft: #e6f6e9;
+  --warning-soft: #fff5dc;
+  --serious-soft: #fdece4;
+  --critical-soft: #fbe7e7;
+  --success-text: #006c10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #232323;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #efefef;
+    --text-2: #a3a3a3;
+    --accent: #15803d;
+    --accent-hover: #1a9148;
+    --accent-soft: #14301f;
+    --on-accent: #ffffff;
+    --grid: #303030;
+    --axis: #474747;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-neg: #eb6263;
+    --good-soft: #13301a;
+    --warning-soft: #3a2f10;
+    --serious-soft: #3a2418;
+    --critical-soft: #3d1a1a;
+    --success-text: #53c556;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --color-good-soft: var(--good-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-serious-soft: var(--serious-soft);
+  --color-critical-soft: var(--critical-soft);
+  --color-success-text: var(--success-text);
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

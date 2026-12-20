@@ -1,0 +1,21 @@
+# docker compose up --build   ->  http://127.0.0.1:8000
+# Needs a .env (run ./scripts/setup.sh once, or copy .env.example and set SECRET_KEY / DEMO_PASSWORD).
+# Untested in the development environment (no Docker daemon there) - see TEST_REPORT.md.
+services:
+  saathi:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/dairy.db
+      RAG_INDEX_DIR: /data/index
+    ports:
+      - "127.0.0.1:8000:8000"   # localhost only - never published on the network
+    volumes:
+      - saathi-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+volumes:
+  saathi-data:

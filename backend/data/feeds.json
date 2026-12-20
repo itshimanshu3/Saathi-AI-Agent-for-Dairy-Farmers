@@ -1,0 +1,20 @@
+{
+  "status": "Typical composition values for common Indian feeds (dry-matter basis) from feed-composition tables; local values vary - verify with a nutritionist or the nearest KVK.",
+  "feeds": [
+    {"code": "berseem", "name_en": "Berseem (green)", "name_hi": "बरसीम (हरा चारा)", "type": "green", "dm_pct": 15, "cp_pct": 18, "tdn_pct": 60, "price_per_kg": 2.0, "max_kg": 40},
+    {"code": "green_maize", "name_en": "Green maize / jowar fodder", "name_hi": "हरी मक्का / ज्वार", "type": "green", "dm_pct": 22, "cp_pct": 8, "tdn_pct": 62, "price_per_kg": 2.5, "max_kg": 40},
+    {"code": "napier", "name_en": "Hybrid napier grass", "name_hi": "नेपियर घास", "type": "green", "dm_pct": 18, "cp_pct": 9, "tdn_pct": 55, "price_per_kg": 2.0, "max_kg": 40},
+    {"code": "wheat_straw", "name_en": "Wheat straw (bhusa)", "name_hi": "गेहूं का भूसा", "type": "dry", "dm_pct": 90, "cp_pct": 3.5, "tdn_pct": 42, "price_per_kg": 8.0, "max_kg": 10},
+    {"code": "paddy_straw", "name_en": "Paddy straw", "name_hi": "धान का पुआल", "type": "dry", "dm_pct": 90, "cp_pct": 4, "tdn_pct": 40, "price_per_kg": 5.0, "max_kg": 8},
+    {"code": "jowar_kadbi", "name_en": "Sorghum stover (kadbi)", "name_hi": "ज्वार कड़बी", "type": "dry", "dm_pct": 90, "cp_pct": 5, "tdn_pct": 50, "price_per_kg": 6.0, "max_kg": 10},
+    {"code": "cattle_feed", "name_en": "Compound cattle feed (pellet)", "name_hi": "पशु आहार (पेलेट)", "type": "concentrate", "dm_pct": 90, "cp_pct": 20, "tdn_pct": 65, "price_per_kg": 28.0, "max_kg": 8},
+    {"code": "mustard_cake", "name_en": "Mustard cake", "name_hi": "सरसों की खल", "type": "concentrate", "dm_pct": 90, "cp_pct": 35, "tdn_pct": 72, "price_per_kg": 35.0, "max_kg": 1.5},
+    {"code": "cottonseed_cake", "name_en": "Cottonseed cake", "name_hi": "बिनौला खल", "type": "concentrate", "dm_pct": 92, "cp_pct": 24, "tdn_pct": 70, "price_per_kg": 32.0, "max_kg": 2.0},
+    {"code": "maize_grain", "name_en": "Maize grain (crushed)", "name_hi": "मक्का दाना", "type": "concentrate", "dm_pct": 89, "cp_pct": 9, "tdn_pct": 80, "price_per_kg": 24.0, "max_kg": 3.0},
+    {"code": "wheat_bran", "name_en": "Wheat bran", "name_hi": "गेहूं का चोकर", "type": "concentrate", "dm_pct": 89, "cp_pct": 14, "tdn_pct": 65, "price_per_kg": 22.0, "max_kg": 3.0}
+  ],
+  "supplements": [
+    {"code": "mineral_mixture", "name_en": "Mineral mixture", "name_hi": "मिनरल मिक्सचर", "grams_base": 50, "grams_per_5l_milk": 10, "grams_max": 100, "price_per_kg": 90.0},
+    {"code": "salt", "name_en": "Common salt", "name_hi": "नमक", "grams_base": 30, "grams_per_5l_milk": 0, "grams_max": 30, "price_per_kg": 20.0}
+  ]
+}

@@ -1,0 +1,51 @@
+# Decisions and Assumptions
+
+Each entry: decision — reason. Newest last.
+
+## Product assumptions
+
+1. **Requirements come from my project overview** ("Dairy Farm Agent — Project Overview"): the ten core functions, three example flows and the safety principles.
+2. **Web dashboard instead of Streamlit** — the overview allows "Streamlit or Telegram"; a professional dashboard was wanted, so a React SPA is used for the web channel, with Telegram and WhatsApp as messaging channels.
+3. **Default reply language is Hinglish (Roman Hindi)**, matching the overview's examples ("Gauri ne aaj subah 6 litre diya"). Each farmer can switch to Devanagari Hindi (`hi`). Input in either script is understood.
+4. **Gestation: 280 days for cows, 310 for buffalo; heat cycle 21 days; pregnancy check 60 days after AI; dry-off 60 days before calving; first heat after calving expected ~45 days (cow) / ~60 days (buffalo)** — values from the overview plus standard extension practice. All are constants in `app/services/breeding.py`.
+5. **Vaccination schedule** is a demo schedule for Madhya Pradesh based on public NADCP/extension guidance (FMD 6‑monthly, HS/BQ pre-monsoon, LSD yearly, Brucellosis once for female calves 4–8 months, deworming 4‑monthly). It is data (`backend/data/vaccine_schedule_mp.json`) and must be checked against the state's official schedule (see BLOCKERS.md).
+6. **Milk price** uses the common two-axis formula (₹/kg fat + ₹/kg SNF), defaults ₹400/kg fat and ₹250/kg SNF (≈ ₹38/L cow milk, ≈ ₹52/L buffalo milk); a flat ₹/litre option exists. Editable per farmer.
+7. **Feed composition and prices** are typical Indian values (`backend/data/feeds.json`), editable per farmer; nutrient requirements use NRC‑1989‑style formulas. The ration advisor is decision support, not a nutritionist.
+8. **Three urgency levels** exactly as in the overview: `emergency` (call 1962 now), `vet_24h` (see a vet within 24 hours), `monitor` (watch at home).
+
+## Technical decisions
+
+9. **Backend: Python 3.13 + FastAPI + SQLAlchemy 2 + Alembic.** Matches the overview (FastAPI, APScheduler, LangGraph are Python).
+10. **Database: SQLite by default, PostgreSQL optional via `DATABASE_URL`.** Zero-setup local runs; the schema is portable.
+11. **Agent orchestration: LangGraph `StateGraph`** for the supervisor flow (load context → input guard → route → confirm / triage / supervisor / emergency → output guard → persist) and a second graph for the morning digest.
+12. **Human-in-the-loop is enforced in code**: record-changing tools only create a *pending action*; the record is written only after the farmer says yes ("haan"/"save karo") or taps Confirm. Pending actions and triage sessions are stored in the DB (`conversation_states`), so they survive restarts.
+13. **Two supervisor brains behind one interface**:
+    - `offline` (default when no API key): deterministic Hinglish/Hindi NLU + rule router + templates. Always available, fully tested.
+    - `groq`: a Groq-hosted model through a manual Chat Completions tool-use loop (see #39). A manual loop is used rather than a hosted agent service because the design needs a self-hosted LangGraph agent with local SQL tools, human-in-the-loop approval, custom logs and a safety layer around every turn.
+14. **Urgency is decided by code, not only by the LLM**: in Groq mode the final urgency is the more severe of the rule engine's level and the model's level; red-flag symptoms always force `emergency`.
+15. **RAG without network models**: chunks → TF‑IDF (word + char n‑grams) → LSA (TruncatedSVD) dense vectors stored in **ChromaDB** (or a NumPy index fallback), fused with **BM25** via reciprocal-rank fusion, then re-ranked by query-term coverage and section relevance. A Hinglish→English symptom glossary expands queries. If `sentence-transformers` and its model are available, they are used for embeddings instead.
+16. **Text-to-SQL is sandboxed**: only one `SELECT`, parsed with `sqlglot`, may reference only farmer-scoped CTEs that shadow the real tables, read-only connection, row limit. Available to the Groq supervisor; offline mode uses fixed query templates.
+17. **Yield anomaly detection**: per-animal baseline = median of the 14 days before the last 2 days; flag when the last 2 days average ≥ 20 % below baseline and the robust z‑score (MAD) ≤ −2.5. Forecasting: Wood's lactation curve fit on days-in-milk, Holt smoothing fallback.
+18. **Weather**: Open‑Meteo adapter (no key needed) with automatic fallback to a labelled **mock** seasonal provider; THI = (1.8T+32) − (0.55 − 0.0055·RH)(1.8T − 26); thresholds 72 / 79 / 89.
+19. **Speech**: web uses the browser's Web Speech API (`hi-IN`) for speech-to-text and speechSynthesis for text-to-speech; the backend STT adapter supports local `faster-whisper` when installed and configured. Telegram voice notes use the backend adapter.
+20. **Frontend: React + TypeScript + Vite + Tailwind CSS + TanStack Query + Recharts.** The backend can also serve the built SPA so one process runs everything.
+21. **Auth**: phone + password, bcrypt hashes, JWT bearer tokens; every query is scoped to the logged-in farmer.
+22. **Local-first**: everything runs on one machine with no external accounts; optional providers are switched on only through `.env`.
+23. **Unclear complaints default to `vet_24h`.** A message that sounds like a health complaint but matches no known symptom (*"Gauri kuch theek nahi lag rahi"*) becomes the `unclear_complaint` symptom. It gets three safety questions (can she stand, breathing, fever) and at least `vet_24h`. Under-triage is the costly error, so unknown means "see a vet".
+24. **"Pata nahi" means unsure, never no.** *pata nahi*, *maloom nahi*, *shayad*, *don't know* and their Devanagari forms are checked before the "no" words. An unknown answer therefore cannot lower urgency.
+25. **A pending "Save karun?" is answered only by a bare yes/no.** If the farmer moves on to a new task (a new complaint, record or question), the pending save is dropped and the reply says so ("Pichhla record abhi save nahi hua hai…"). This stops *"Bhuri chara **nahi** kha rahi"* from being read as "don't save".
+26. **Animal-name matching ignores everyday words.** Fuzzy matching would map *kal* → Kali or *gai* → Gauri, so a list of common Hinglish words (`COMMON_WORDS` in `services/herd.py`) is never matched to a name unless it is spelled exactly like one.
+27. **Evaluation honesty.** The development sets (50 triage, 100 extraction) were used while writing the rules and are reported as optimistic. A 15 + 12 held-out set was written after tuning, and its first clean run (53.3 % triage) is reported. Fixes prompted by it mark the set as contaminated, and no further tuning was done on it.
+28. **Empty `.env` values mean "use the default"** (`env_ignore_empty=True`), so `SECRET_KEY=` can never become an empty signing key. Production refuses the development secret and placeholder webhook secrets.
+29. **Time.** The farm's day is Asia/Kolkata: "today", due dates and digest time. Timestamps are stored in UTC, read back timezone-aware (`UTCDateTime`) and sent with `+00:00`. The web app shows them in IST whatever the browser's timezone.
+30. **The JWT is kept in `localStorage`, with a strict CSP** (`script-src 'self'`, no third-party scripts). This keeps the API simple for the web app, Telegram and MCP. An httpOnly cookie with CSRF protection would be stronger; it is listed as remaining work.
+31. **Charts follow one validated palette** (light and dark). Every chart has a table view, two or more series get a legend, and status is never shown by colour alone. Profit/loss uses a diverging blue/red.
+32. **E2E uses the Playwright library with the preinstalled Chromium** (`frontend/e2e/e2e.cjs`), not `@playwright/test`. That avoids downloading browsers and keeps the suite a single script that `scripts/e2e.sh` runs against a throwaway database.
+33. **`python -m app.migrate` handles any database state.** It upgrades an empty or Alembic-managed database and stamps one created by `create_all`. Scripts call it before seeding, so re-runs are safe.
+34. **Local-only networking.** Every script binds `127.0.0.1`. Compose publishes on `127.0.0.1:8000`. Nothing is deployed.
+35. **`chromadb` advisories accepted for embedded use.** pip-audit reports CVE-2026-45829/-45830/-45831/-45833 against Chroma 1.5.9, with no fixed release. They affect Chroma's HTTP server, which Saathi never runs (it uses `PersistentClient` in-process). `VECTOR_STORE=numpy` removes the dependency if needed.
+36. **Reasoning effort is configurable**: for `openai/gpt-oss-*` models the Groq brain sends `reasoning_effort` from `LLM_EFFORT` (default `medium`).
+37. **No image model or training script is shipped.** The ONNX adapter runs only when a model file exists. Training needs a labelled, vet-checked photo set (BLOCKERS B7), so a script that could not be run or validated here was not written.
+38. **Groq and Telegram have not been tested live yet.** Both are tested with fakes only, and the test report says so.
+39. **Groq is the optional LLM brain.** `groq_brain.py` talks to Groq's OpenAI-compatible API with plain `httpx` (no SDK). Default model `openai/gpt-oss-120b` (listed by Groq as a production model with tool use); `GROQ_MODEL` changes it. `LLM_PROVIDER` is `auto | groq | offline`. The confirmation gate, urgency floor, output guard and offline fallback are the same in both modes. The MCP server (`mcp_server.py`) is separate and works with any MCP client.
+40. **WhatsApp channel.** Farmers are recognised by the mobile number they registered with (WhatsApp sends it), so there is no link code; the WhatsApp id is saved on the first message (migration 0003). Webhook calls must carry Meta's `X-Hub-Signature-256` made with `WHATSAPP_APP_SECRET`, so the endpoint refuses to run without it. Meta expects a fast 200 and re-sends otherwise, so the reply is produced in a background task and message ids already seen are skipped. Questions waiting for an answer get reply buttons whose ids are the words the agent already understands (yes/no/not sure, हाँ/नहीं/पता नहीं). The digest is sent only inside WhatsApp's 24-hour customer-service window; outside it a pre-approved template would be needed, which needs a verified business (BLOCKERS.md B8).

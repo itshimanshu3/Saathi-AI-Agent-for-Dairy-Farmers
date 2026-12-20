@@ -1,0 +1,37 @@
+[project]
+name = "dairy-farm-agent"
+version = "0.1.0"
+description = "Hindi agentic dairy assistant for small farmers (backend)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning:chromadb.*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = [".venv", "alembic/versions"]
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "B008",    # FastAPI's Depends()/Query() in defaults is the framework idiom
+  "RUF001", "RUF002", "RUF003",  # Devanagari text is intentional
+  "E501",    # long Hindi regexes and prompt strings read better unwrapped
+  "S101",    # assert is fine in tests and dev-only checks
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311"]
+"evals/**" = ["S311"]
+"app/seed.py" = ["S311"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_unused_ignores = false
+exclude = ["\\.venv", "alembic/versions"]
+plugins = ["pydantic.mypy"]

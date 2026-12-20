@@ -1,0 +1,34 @@
+{
+  "_note": "Held-out set written AFTER the NLU/triage rules were tuned on the main sets, and never used for tuning. Reported separately as the less optimistic estimate. Still synthetic (not real farmer messages).",
+  "triage": [
+    {"id": "HT01", "text": "Bhuri jameen par padi hai, khadi nahi ho pa rahi", "expected": "emergency"},
+    {"id": "HT02", "text": "Gauri ka peth dhol jaisa tight ho gaya", "expected": "emergency"},
+    {"id": "HT03", "text": "Lakshmi ke thano se peela paani jaisa doodh aa raha hai", "expected": "vet_24h"},
+    {"id": "HT04", "text": "Kali ke khuron ke beech zakhm hai aur langda rahi", "expected": "vet_24h"},
+    {"id": "HT05", "text": "Rani ko 3 din se bukhaar hai", "answers": {"q_eating": "haan"}, "expected": "vet_24h"},
+    {"id": "HT06", "text": "Nandini ke sharir pe kilniyan bahut hain", "expected": "monitor"},
+    {"id": "HT07", "text": "Kamdhenu ko byaye hue 1 din hua, jer abhi tak andar hai", "expected": "vet_24h"},
+    {"id": "HT08", "text": "Gauri ki naak beh rahi hai thodi si", "expected": "monitor"},
+    {"id": "HT09", "text": "bachhda doodh nahi pee raha aur bahut sust hai, dast bhi", "expected": "emergency"},
+    {"id": "HT10", "text": "Lakshmi ne kuch ulta seedha kha liya, kaanp rahi hai aur jhaag", "expected": "emergency"},
+    {"id": "HT11", "text": "Bhuri ka doodh achanak aadha ho gaya", "expected": "monitor"},
+    {"id": "HT12", "text": "Kali ke muh mein chaale hain", "expected": "vet_24h"},
+    {"id": "HT13", "text": "Rani ke gale mein bahut sujan aur saans mein awaaz", "expected": "emergency"},
+    {"id": "HT14", "text": "Gauri ki aankh laal hai aur paani aa raha", "expected": "monitor"},
+    {"id": "HT15", "text": "Nandini ka pet phool raha hai aur bechain hai", "expected": "emergency"}
+  ],
+  "extraction": [
+    {"id": "HX01", "text": "aaj subha gauri ne 7 litr diya", "gold": [["Gauri", "morning", 7.0, 0]]},
+    {"id": "HX02", "text": "Lakshmi shaam 4.5", "gold": [["Lakshmi", "evening", 4.5, 0]]},
+    {"id": "HX03", "text": "Bhuri ka aaj ka doodh subah 8 shaam 6 litre", "gold": [["Bhuri", "morning", 8.0, 0], ["Bhuri", "evening", 6.0, 0]]},
+    {"id": "HX04", "text": "कल शाम काली ने 5 लीटर दिया", "gold": [["Kali", "evening", 5.0, 1]]},
+    {"id": "HX05", "text": "Rani 3 litre subah ko aur Nandini 4 litre", "gold": [["Rani", "morning", 3.0, 0], ["Nandini", "morning", 4.0, 0]]},
+    {"id": "HX06", "text": "gauri lakshmi dono 5 5 litre shaam", "gold": [["Gauri", "evening", 5.0, 0], ["Lakshmi", "evening", 5.0, 0]]},
+    {"id": "HX07", "text": "Kamdhenu ne 9 litre doodh diya aaj savere", "gold": [["Kamdhenu", "morning", 9.0, 0]]},
+    {"id": "HX08", "text": "parso shaam Bhuri 7 litre", "gold": [["Bhuri", "evening", 7.0, 2]]},
+    {"id": "HX09", "text": "Nandini: subah 3, shaam 2.5", "gold": [["Nandini", "morning", 3.0, 0], ["Nandini", "evening", 2.5, 0]]},
+    {"id": "HX10", "text": "लक्ष्मी सुबह साढ़े पांच लीटर", "gold": [["Lakshmi", "morning", 5.5, 0]]},
+    {"id": "HX11", "text": "Kali ne do litre kam diya aaj", "gold": []},
+    {"id": "HX12", "text": "Gauri 6 litre shaam, fat 4.1 snf 8.4", "gold": [["Gauri", "evening", 6.0, 0]]}
+  ]
+}

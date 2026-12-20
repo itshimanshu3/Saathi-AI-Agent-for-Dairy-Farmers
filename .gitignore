@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# runtime data (generated)
+backend/data/*.db
+backend/data/*.db-*
+backend/data/index/
+backend/data/models/
+backend/evals/results/latest.*
+!backend/evals/results/.gitkeep
+# node
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+# misc
+*.log
+.DS_Store

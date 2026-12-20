@@ -1,0 +1,91 @@
+{
+  "state": "Madhya Pradesh",
+  "status": "DEMO SCHEDULE - compiled from public NADCP / extension guidance. Verify every row with the MP Pashupalan Vibhag (Animal Husbandry Department) or your local veterinary hospital before relying on it.",
+  "status_hi": "डेमो सूची — सार्वजनिक NADCP / विस्तार जानकारी से बनाई गई। भरोसा करने से पहले हर पंक्ति म.प्र. पशुपालन विभाग या अपने पशु चिकित्सालय से जाँच लें।",
+  "sources": [
+    "National Animal Disease Control Programme (NADCP) for FMD and Brucellosis - Department of Animal Husbandry & Dairying, Government of India",
+    "State/ICAR/NDDB extension leaflets on routine vaccination of cattle and buffalo"
+  ],
+  "items": [
+    {
+      "code": "FMD",
+      "kind": "vaccine",
+      "name_en": "Foot and Mouth Disease (FMD)",
+      "name_hi": "खुरपका-मुंहपका (FMD) का टीका",
+      "species": ["cow", "buffalo"],
+      "first_dose_age_months": 4,
+      "booster_after_days": 30,
+      "repeat_every_months": 6,
+      "season_months": null,
+      "note": "Free under NADCP; given in 6-monthly campaign rounds.",
+      "note_hi": "NADCP में मुफ़्त; हर 6 महीने के अभियान में लगता है।"
+    },
+    {
+      "code": "HS",
+      "kind": "vaccine",
+      "name_en": "Haemorrhagic Septicaemia (HS)",
+      "name_hi": "गलघोटू (HS) का टीका",
+      "species": ["cow", "buffalo"],
+      "first_dose_age_months": 6,
+      "booster_after_days": null,
+      "repeat_every_months": 12,
+      "season_months": [5, 6],
+      "note": "Give before the monsoon (May-June).",
+      "note_hi": "मानसून से पहले (मई-जून) लगवाएँ।"
+    },
+    {
+      "code": "BQ",
+      "kind": "vaccine",
+      "name_en": "Black Quarter (BQ)",
+      "name_hi": "लंगड़ी / एकटंगिया (BQ) का टीका",
+      "species": ["cow", "buffalo"],
+      "first_dose_age_months": 6,
+      "booster_after_days": null,
+      "repeat_every_months": 12,
+      "season_months": [5, 6],
+      "note": "Mainly young animals up to 3 years; before the monsoon.",
+      "note_hi": "मुख्य रूप से 3 साल तक के युवा पशु; मानसून से पहले।"
+    },
+    {
+      "code": "LSD",
+      "kind": "vaccine",
+      "name_en": "Lumpy Skin Disease (LSD)",
+      "name_hi": "लम्पी त्वचा रोग (LSD) का टीका",
+      "species": ["cow", "buffalo"],
+      "first_dose_age_months": 4,
+      "booster_after_days": null,
+      "repeat_every_months": 12,
+      "season_months": null,
+      "note": "Yearly; follow the campaign announced by the department.",
+      "note_hi": "हर साल; विभाग द्वारा घोषित अभियान के अनुसार।"
+    },
+    {
+      "code": "BRU",
+      "kind": "vaccine",
+      "name_en": "Brucellosis",
+      "name_hi": "ब्रुसेला का टीका (केवल बछिया)",
+      "species": ["cow", "buffalo"],
+      "sex": "F",
+      "first_dose_age_months": 4,
+      "max_age_months": 8,
+      "booster_after_days": null,
+      "repeat_every_months": null,
+      "season_months": null,
+      "note": "Once in life for female calves aged 4-8 months (NADCP).",
+      "note_hi": "4-8 महीने की बछिया को जीवन में एक बार (NADCP)।"
+    },
+    {
+      "code": "DEWORM",
+      "kind": "deworming",
+      "name_en": "Deworming",
+      "name_hi": "पेट के कीड़ों की दवा (डीवर्मिंग)",
+      "species": ["cow", "buffalo"],
+      "first_dose_age_months": 0.5,
+      "booster_after_days": null,
+      "repeat_every_months": 4,
+      "season_months": null,
+      "note": "Ask the vet which dewormer and dose; the app only tracks the date.",
+      "note_hi": "कौन सी कृमिनाशक दवा और कितनी, यह डॉक्टर से पूछें; ऐप सिर्फ़ तारीख याद रखता है।"
+    }
+  ]
+}

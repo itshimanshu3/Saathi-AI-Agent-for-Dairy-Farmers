@@ -1,0 +1,10 @@
+# Optional extras - install only what you need (each downloads large models/wheels)
+# Server-side speech-to-text for Telegram voice notes (STT_PROVIDER=faster-whisper)
+faster-whisper
+# Multilingual sentence embeddings for RAG (EMBEDDING_BACKEND=sentence-transformers)
+sentence-transformers
+# Image check (skin lesions) - needs a trained model at IMAGE_MODEL_PATH
+onnxruntime
+pillow
+# PostgreSQL instead of SQLite (DATABASE_URL=postgresql+psycopg://...)
+psycopg[binary]
